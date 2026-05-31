@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elecciones Previvenciales 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     BACKGROUND DECORATIVE LAYER
+══════════════════════════════════════════════════════ -->
+<div class="bg-layer" aria-hidden="true">
+  <div class="bg-stars"></div>
+  <div class="bg-columns"></div>
+  <div class="floating-icons">
+    <span class="fi fi-1">⚖️</span>
+    <span class="fi fi-2">🗳️</span>
+    <span class="fi fi-3">🏛️</span>
+    <span class="fi fi-4">📜</span>
+    <span class="fi fi-5">🕊️</span>
+    <span class="fi fi-6">⭐</span>
+    <span class="fi fi-7">🗺️</span>
+    <span class="fi fi-8">✊</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     ELECTION BANNER
+══════════════════════════════════════════════════════ -->
+<div class="election-banner">
+  <div class="election-banner-inner">
+    <span class="eb-seal">🏛️</span>
+    <div class="eb-text">
+      <span class="eb-title">Elecciones Previvenciales 2026</span>
+      <span class="eb-sub">República Democrática · Sufragio Universal · Voto Libre y Secreto</span>
+    </div>
+    <span class="eb-seal">⚖️</span>
+  </div>
+  <div class="eb-stripe"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">🗳️</span>
+      <span class="logo-text">Elecciones Previvenciales 2026</span>
+    </div>
+    <nav class="header-nav">
+      <button class="nav-btn active" data-target="home">Inicio</button>
+      <button class="nav-btn" data-target="admin">Administrador</button>
+      <button class="nav-btn" data-target="vote">Votar</button>
+    </nav>
+    <div class="header-badge">
+      <span class="pulse-dot"></span>
+      <span id="header-status-text">Sistema Activo</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════════════════ -->
+<section id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-badge">🏛️ PLATAFORMA OFICIAL DE VOTACIÓN DEMOCRÁTICA</div>
+    <h1 class="hero-title">
+      Tu voz,<br/>
+      <span class="accent-stroke">tu poder.</span>
+    </h1>
+    <p class="hero-sub">
+      La democracia nace en cada sufragio. Participa, elige y transforma.
+    </p>
+    <div class="hero-cta-row">
+      <button class="cta-primary" onclick="showPage('vote')">
+        🗳️ Emitir Mi Voto
+      </button>
+      <button class="cta-secondary" onclick="showPage('admin')">
+        ⚙️ Panel Admin
+      </button>
+    </div>
+    <div class="hero-stats" id="hero-stats">
+      <div class="stat-pill">
+        <span class="stat-num" id="stat-candidates">0</span>
+        <span class="stat-label">Candidatos</span>
+      </div>
+      <div class="stat-pill">
+        <span class="stat-num" id="stat-votes">0</span>
+        <span class="stat-label">Votos Emitidos</span>
+      </div>
+      <div class="stat-pill" id="stat-timer-pill">
+        <span class="stat-num" id="stat-timer">--:--</span>
+        <span class="stat-label">Tiempo Restante</span>
+      </div>
+    </div>
+
+    <div class="constitution-quote">
+      <blockquote>
+        "La soberanía reside esencialmente en el pueblo. Del pueblo emana el poder público."
+      </blockquote>
+      <cite>— Principio Democrático Universal</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: ADMIN
+══════════════════════════════════════════════════════ -->
+<section id="page-admin" class="page">
+  <div class="page-container">
+    <div class="page-header">
+      <h2 class="page-title">⚙️ Panel de Administración</h2>
+      <p class="page-subtitle">Configure la jornada electoral antes de abrir las urnas</p>
+    </div>
+
+    <!-- Timer Config -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <span class="card-icon">⏱️</span>
+        <h3>Configurar Tiempo de Votación</h3>
+      </div>
+      <div class="timer-config">
+        <div class="time-inputs">
+          <div class="time-field">
+            <label>Minutos</label>
+            <input type="number" id="admin-minutes" min="0" max="59" value="1" class="time-input" />
+          </div>
+          <div class="time-sep">:</div>
+          <div class="time-field">
+            <label>Segundos</label>
+            <input type="number" id="admin-seconds" min="0" max="59" value="30" class="time-input" />
+          </div>
+        </div>
+        <p class="timer-hint">⚡ La votación se cerrará automáticamente al terminar el tiempo</p>
+      </div>
+    </div>
+
+    <!-- Add Candidate -->
+    <div class="admin-card">
+      <div class="admin-card-header">
+        <span class="card-icon">🧑‍💼</span>
+        <h3>Agregar Candidatos al Tarjetón</h3>
+      </div>
+      <div class="candidate-form">
+        <div class="form-photo-upload" id="photo-upload-area">
+          <input type="file" id="candidate-photo" accept="image/*" hidden />
+          <div class="upload-placeholder" id="upload-placeholder" onclick="document.getElementById('candidate-photo').click()">
+            <span class="upload-icon">📷</span>
+            <span>Subir Foto del Candidato</span>
+            <span class="upload-hint">JPG, PNG — Máx 5MB</span>
+          </div>
+          <img id="photo-preview" class="photo-preview hidden" alt="Preview" />
+        </div>
+        <div class="form-fields">
+          <div class="field-group">
+            <label>Nombre Completo *</label>
+            <input type="text" id="candidate-name" placeholder="Ej: María González Herrera" class="form-input" />
+          </div>
+          <div class="field-group">
+            <label>Número en Tarjetón *</label>
+            <input type="number" id="candidate-number" min="1" placeholder="Ej: 1" class="form-input" />
+          </div>
+          <div class="field-group">
+            <label>Partido o Movimiento</label>
+            <input type="text" id="candidate-party" placeholder="Ej: Movimiento Ciudadano" class="form-input" />
+          </div>
+          <div class="field-group full-width">
+            <label>Propuesta Principal</label>
+            <textarea id="candidate-desc" placeholder="Breve descripción de su propuesta o perfil..." class="form-textarea" rows="3"></textarea>
+          </div>
+          <button class="add-candidate-btn" onclick="addCandidate()">
+            ➕ Agregar al Tarjetón
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Candidates List -->
+    <div class="admin-card" id="candidates-list-card">
+      <div class="admin-card-header">
+        <span class="card-icon">📋</span>
+        <h3>Candidatos Registrados</h3>
+        <span class="candidate-count" id="candidate-count-badge">0</span>
+      </div>
+      <div class="candidates-preview" id="candidates-preview">
+        <div class="empty-state">
+          <span>🗳️</span>
+          <p>Aún no hay candidatos. Agrega al menos 2 para iniciar.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Launch -->
+    <div class="admin-card launch-card">
+      <div class="admin-card-header">
+        <span class="card-icon">🚀</span>
+        <h3>Abrir Urnas</h3>
+      </div>
+      <p class="launch-desc">
+        Cuando todo esté listo, inicia la jornada electoral. Los ciudadanos podrán votar durante el tiempo configurado.
+      </p>
+      <div class="launch-actions">
+        <button class="launch-btn" id="launch-btn" onclick="launchVoting()">
+          <span class="launch-btn-icon">🏛️</span>
+          Iniciar Jornada Electoral
+        </button>
+        <button class="reset-btn" onclick="resetAll()">🔄 Reiniciar Todo</button>
+      </div>
+      <div class="admin-status" id="admin-status"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     PAGE: VOTE
+══════════════════════════════════════════════════════ -->
+<section id="page-vote" class="page">
+  <div class="page-container">
+
+    <!-- Waiting state -->
+    <div id="vote-waiting" class="vote-state">
+      <div class="waiting-icon">🏛️</div>
+      <h2>Las urnas aún no están abiertas</h2>
+      <p>El administrador debe iniciar la jornada electoral. Espera la señal.</p>
+      <div class="waiting-dots"><span></span><span></span><span></span></div>
+    </div>
+
+    <!-- Active voting -->
+    <div id="vote-active" class="vote-state hidden">
+      <div class="vote-header">
+        <div class="vote-title-row">
+          <h2 class="vote-title">🗳️ TARJETÓN ELECTORAL</h2>
+          <div class="live-badge">🔴 EN VIVO</div>
+        </div>
+        <div class="vote-timer-bar">
+          <div class="timer-display">
+            <span class="timer-icon">⏳</span>
+            <span id="vote-timer-display">00:00</span>
+          </div>
+          <div class="timer-track">
+            <div class="timer-fill" id="timer-fill"></div>
+          </div>
+          <span id="votes-cast-counter">0 votos</span>
+        </div>
+      </div>
+
+      <div class="ballot-instruction">
+        <span class="instruction-icon">👆</span>
+        Selecciona <strong>un candidato</strong> y confirma tu voto. Solo puedes votar una vez.
+      </div>
+
+      <div class="ballot-grid" id="ballot-grid"></div>
+
+      <div class="vote-confirm-area" id="vote-confirm-area">
+        <div class="selected-preview" id="selected-preview"></div>
+        <button class="confirm-vote-btn" id="confirm-vote-btn" onclick="confirmVote()" disabled>
+          <span>📩</span> Confirmar mi Voto
+        </button>
+      </div>
+    </div>
+
+    <!-- Voted state -->
+    <div id="vote-done" class="vote-state hidden">
+      <div class="voted-animation">
+        <div class="voted-check">✅</div>
+        <h2 class="voted-title">¡Voto Registrado!</h2>
+        <p class="voted-sub">Tu voz ha sido escuchada. Gracias por participar en la democracia.</p>
+        <div class="voted-quote">"Cada voto es una semilla de cambio."</div>
+      </div>
+    </div>
+
+    <!-- Closed state -->
+    <div id="vote-closed" class="vote-state hidden">
+      <div class="closing-icon">🔒</div>
+      <h2>Urnas Cerradas</h2>
+      <p>El tiempo de votación ha concluido. Los resultados serán revelados en breve...</p>
+      <div class="waiting-dots"><span></span><span></span><span></span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════
+     RESULTS OVERLAY (full screen dramatic reveal)
+══════════════════════════════════════════════════════ -->
+<div id="results-overlay" class="results-overlay hidden">
+
+  <!-- Phase 1: Counting animation -->
+  <div id="results-counting" class="results-phase">
+    <div class="counting-content">
+      <div class="counting-icon">🗳️</div>
+      <h2 class="counting-title">Contando los votos...</h2>
+      <div class="counting-bar">
+        <div class="counting-fill" id="counting-fill"></div>
+      </div>
+      <p class="counting-sub" id="counting-sub">Procesando sufragios...</p>
+    </div>
+  </div>
+
+  <!-- Phase 2: Podium suspense -->
+  <div id="results-podium" class="results-phase hidden">
+    <div class="podium-header">
+      <div class="podium-crown">👑</div>
+      <h2 class="podium-title">RESULTADOS OFICIALES</h2>
+      <p class="podium-sub">La democracia ha hablado...</p>
+    </div>
+
+    <div class="results-summary" id="results-summary">
+      <div class="summary-card">
+        <span class="summary-icon">🗳️</span>
+        <span class="summary-num" id="res-total-votes">0</span>
+        <span class="summary-label">Votos Totales</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-icon">🧑‍💼</span>
+        <span class="summary-num" id="res-total-candidates">0</span>
+        <span class="summary-label">Candidatos</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-icon">⚖️</span>
+        <span class="summary-num" id="res-participation">0%</span>
+        <span class="summary-label">Participación</span>
+      </div>
+    </div>
+
+    <!-- Candidates revealed one by one from last to first -->
+    <div class="podium-reveals" id="podium-reveals"></div>
+
+    <!-- Winner spotlight -->
+    <div class="winner-spotlight hidden" id="winner-spotlight">
+      <div class="winner-fireworks" aria-hidden="true" id="fireworks"></div>
+      <div class="winner-content">
+        <div class="winner-crown-anim">👑</div>
+        <p class="winner-label">¡EL GANADOR ES!</p>
+        <div class="winner-photo-frame">
+          <img id="winner-photo" src="" alt="Ganador" />
+        </div>
+        <h2 class="winner-name" id="winner-name"></h2>
+        <p class="winner-party" id="winner-party"></p>
+        <div class="winner-votes-badge">
+          <span id="winner-votes"></span> votos
+          <span class="winner-pct" id="winner-pct"></span>
+        </div>
+        <div class="winner-quote">"Vox populi, vox Dei — La voz del pueblo es la voz de Dios"</div>
+      </div>
+      <button class="new-election-btn" onclick="resetAll()">🔄 Nueva Elección</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- Toast notification -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
